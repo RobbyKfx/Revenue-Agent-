@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge - Agent creator</title>
+  <link rel="stylesheet" href="ds/styles.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-page="knowledge">
+  <div class="app">
+
+    <!-- Top bar and tabs are rendered from data.js by app.js (same on every page) -->
+    <header class="app-chrome" id="app-chrome"></header>
+
+    <main class="app-main">
+      <div class="app-content">
+
+        <div class="app-page-head">
+          <div class="app-page-head-text">
+            <h1 class="app-page-title">Knowledge base</h1>
+          </div>
+          <div class="app-page-head-actions">
+            <span class="app-storage">0/10 GB used</span>
+            <button type="button" class="ds-btn ds-btn-sm ds-btn-primary ds-btn-borderless" data-out-of-scope="Upgrading the plan">Upgrade</button>
+
+            <!-- Add knowledge: the main button adds to the source type that is showing; the menu picks another type -->
+            <div class="ds-split-button" role="group" aria-label="Add knowledge" id="add-knowledge">
+              <button type="button" class="ds-btn ds-btn-md ds-btn-secondary ds-split-button-action" data-action="add-knowledge-current">
+                <ds-icon name="plus" size="16"></ds-icon> Add knowledge
+              </button>
+              <button type="button" class="ds-btn ds-btn-md ds-btn-secondary ds-split-button-menu-toggle"
+                      aria-haspopup="menu" aria-expanded="false" aria-label="More Add knowledge actions">
+                <ds-icon name="chevron-down" size="16"></ds-icon>
+              </button>
+              <div class="ds-select-menu ds-split-button-menu" role="menu">
+                <button type="button" class="ds-select-item" role="menuitem" data-action="add-knowledge" data-kind="media">
+                  <ds-icon class="ds-select-icon" name="multiple-video"></ds-icon>
+                  <span class="ds-select-item-label">Media manager</span>
+                </button>
+                <button type="button" class="ds-select-item" role="menuitem" data-action="add-knowledge" data-kind="external">
+                  <ds-icon class="ds-select-icon" name="globe"></ds-icon>
+                  <span class="ds-select-item-label">External source</span>
+                </button>
+                <button type="button" class="ds-select-item" role="menuitem" data-action="add-knowledge" data-kind="text">
+                  <ds-icon class="ds-select-icon" name="text"></ds-icon>
+                  <span class="ds-select-item-label">Free text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source types. "External sources" replaces "Web sources". -->
+        <div class="app-options app-options-row" role="tablist" aria-label="Knowledge source type" id="knowledge-kinds">
+          <button type="button" class="app-option" role="tab" aria-selected="false" aria-controls="panel-media" id="kind-media" data-value="media">
+            <span class="app-icon-tile"><ds-icon name="multiple-video"></ds-icon></span>
+            <span class="app-option-text">
+              <span class="app-option-title">Media manager</span>
+              <span class="app-option-desc">Upload media and files to train your agent</span>
+            </span>
+          </button>
+          <button type="button" class="app-option" role="tab" aria-selected="true" aria-controls="panel-external" id="kind-external" data-value="external">
+            <span class="app-icon-tile"><ds-icon name="globe"></ds-icon></span>
+            <span class="app-option-text">
+              <span class="app-option-title">External sources</span>
+              <span class="app-option-desc">Sync websites and connected tools</span>
+            </span>
+          </button>
+          <button type="button" class="app-option" role="tab" aria-selected="false" aria-controls="panel-text" id="kind-text" data-value="text">
+            <span class="app-icon-tile"><ds-icon name="text"></ds-icon></span>
+            <span class="app-option-text">
+              <span class="app-option-title">Free text</span>
+              <span class="app-option-desc">Type or paste text to train your agent</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- ===== Panel: Media manager (unchanged screen, for context) ===== -->
+        <section class="app-panel" id="panel-media" role="tabpanel" aria-labelledby="kind-media" hidden>
+          <div class="ds-alert ds-alert-info">
+            <span class="ds-alert-icon"><ds-icon name="info"></ds-icon></span>
+            <span class="ds-alert-text">Adding files to your agent's brain may take a few moments to complete</span>
+          </div>
+          <nav class="ds-breadcrumbs" aria-label="Breadcrumbs">
+            <ol class="ds-breadcrumbs-ol">
+              <li class="ds-breadcrumbs-li"><button type="button" class="ds-breadcrumb-item" data-out-of-scope="Browsing folders">All</button></li>
+              <li class="ds-breadcrumbs-separator" aria-hidden="true"><ds-icon name="chevron-right" size="16"></ds-icon></li>
+              <li class="ds-breadcrumbs-li"><span class="ds-breadcrumb-item" aria-current="page">Kaltura sales agent</span></li>
+            </ol>
+          </nav>
+          <div class="ds-table">
+            <div class="ds-table-action-bar">
+              <div class="app-search"><input class="ds-input ds-input-md" placeholder="Search" aria-label="Search media"></div>
+              <div class="ds-select-wrapper" id="media-filter" data-options="mediaFilter" data-value="all" data-label="Media type"></div>
+              <span class="app-count" id="media-count"></span>
+            </div>
+            <table>
+              <thead><tr>
+                <th class="ds-table-col-icon"></th>
+                <th style="width:auto">Name</th>
+                <th class="app-col-type">Type</th>
+                <th class="ds-table-col-action"><span class="app-visually-hidden">Actions</span></th>
+              </tr></thead>
+              <!-- Rows are rendered from data.js by app.js -->
+              <tbody id="media-rows"></tbody>
+            </table>
+            <div class="ds-table-pagination">
+              <button class="ds-table-page" aria-label="Previous page" disabled><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="ds-table-page" aria-current="page">1</button>
+              <button class="ds-table-page">2</button>
+              <button class="ds-table-page">3</button>
+              <button class="ds-table-page">4</button>
+              <button class="ds-table-page" aria-label="Next page"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Panel: External sources (the redesign) ===== -->
+        <section class="app-panel" id="panel-external" role="tabpanel" aria-labelledby="kind-external">
+          <p class="app-panel-hint">External sources sync through the tools connected to this agent. <a class="app-link" href="index.html">Manage tools</a></p>
+          <div class="ds-table" id="sources-table">
+            <table>
+              <thead><tr>
+                <th style="width:auto">Source</th>
+                <th class="app-col-provider">Synced by</th>
+                <th class="app-col-sync">Status</th>
+                <th class="app-col-sync">Last synced</th>
+                <th class="app-col-actions-3"><span class="app-visually-hidden">Actions</span></th>
+              </tr></thead>
+              <!-- Rows are rendered from the saved state by app.js -->
+              <tbody id="sources-rows"></tbody>
+            </table>
+            <div class="ds-table-empty" id="sources-empty" hidden>
+              <p class="ds-table-empty-title">No external sources yet</p>
+              <p class="app-empty-text">Crawl a website or sync content from a connected tool.</p>
+              <button type="button" class="ds-btn ds-btn-md ds-btn-primary" data-action="add-knowledge" data-kind="external">Add external source</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Panel: Free text (unchanged screen, for context) ===== -->
+        <section class="app-panel" id="panel-text" role="tabpanel" aria-labelledby="kind-text" hidden>
+          <div class="ds-composed-input">
+            <label class="ds-form-label" for="free-text">Free text</label>
+            <p class="ds-form-additional-info">Type or paste anything your agent should know.</p>
+            <textarea class="ds-textarea" id="free-text" placeholder="For example: our support hours are 9:00 to 18:00 CET."></textarea>
+          </div>
+          <div class="app-actions">
+            <button type="button" class="ds-btn ds-btn-md ds-btn-primary" data-action="save-free-text">Save</button>
+          </div>
+        </section>
+
+        <p class="app-proto-note">Prototype. <button type="button" class="app-link" data-action="reset-demo">Reset demo data</button></p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===== Modal: Add external knowledge source (choose a tool) ===== -->
+  <div class="ds-modal ds-modal-md" id="modal-add-source" hidden>
+    <div class="ds-modal-backdrop"></div>
+    <div class="ds-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-add-source-title">
+      <div class="ds-modal-header"><h2 class="ds-modal-title" id="modal-add-source-title">Add external knowledge source</h2></div>
+      <div class="ds-modal-body">
+        <p class="app-modal-lead">Choose the tool that will ingest and sync knowledge for this agent.</p>
+        <!-- Options are rendered from the saved tools by app.js -->
+        <div class="app-options" role="radiogroup" aria-label="Tool" id="source-options"></div>
+      </div>
+      <div class="ds-modal-footer">
+        <span class="ds-modal-footer-note">Missing a tool? <a class="app-link" href="index.html">Manage tools</a></span>
+        <button type="button" class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless" data-ds-close>Cancel</button>
+        <button type="button" class="ds-btn ds-btn-md ds-btn-primary" data-action="continue-source">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Add / configure web source (crawler) ===== -->
+  <div class="ds-modal ds-modal-md" id="modal-web-source" hidden>
+    <div class="ds-modal-backdrop"></div>
+    <div class="ds-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-web-source-title">
+      <div class="ds-modal-header"><h2 class="ds-modal-title" id="modal-web-source-title">Add web source</h2></div>
+      <div class="ds-modal-body app-modal-body-roomy">
+        <p class="app-modal-lead">Choose what to crawl and how often. Crawling is powered by Tavily.</p>
+        <div class="ds-composed-input">
+          <label class="ds-form-label" for="ws-url">Website URL</label>
+          <input class="ds-input ds-input-md" id="ws-url" placeholder="https://" data-required="Enter the website URL." data-url="Enter a full URL that starts with https://">
+          <p class="ds-form-helper-text-error app-form-error" hidden></p>
+        </div>
+        <div class="app-form-row">
+          <div class="ds-composed-input">
+            <label class="ds-form-label" for="ws-depth-trigger">Crawl depth</label>
+            <div class="ds-select-wrapper app-select-block" id="ws-depth" data-options="depth" data-value="3" data-label="Crawl depth"></div>
+          </div>
+          <div class="ds-composed-input">
+            <label class="ds-form-label" for="ws-max-trigger">Page limit</label>
+            <div class="ds-select-wrapper app-select-block" id="ws-max" data-options="maxPages" data-value="100" data-label="Page limit"></div>
+          </div>
+        </div>
+        <div class="ds-composed-input">
+          <span class="ds-form-label" id="ws-cadence-label">Re-crawl cadence</span>
+          <!-- Buttons are rendered from data.js by app.js -->
+          <div class="ds-segmented-container" role="radiogroup" aria-labelledby="ws-cadence-label" id="ws-cadence" data-options="cadence" data-value="weekly"></div>
+        </div>
+        <div class="app-note">
+          <ds-icon name="info"></ds-icon>
+          <p class="app-note-text">Crawled pages are indexed into your agent's knowledge. You can re-sync a source at any time from the list.</p>
+        </div>
+      </div>
+      <div class="ds-modal-footer">
+        <button type="button" class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless" data-ds-close>Cancel</button>
+        <button type="button" class="ds-btn ds-btn-md ds-btn-primary" data-action="save-web-source" id="ws-save">Add and sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: Add / configure PathFactory content ===== -->
+  <div class="ds-modal ds-modal-md" id="modal-pf-source" hidden>
+    <div class="ds-modal-backdrop"></div>
+    <div class="ds-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-pf-source-title">
+      <div class="ds-modal-header"><h2 class="ds-modal-title" id="modal-pf-source-title">Add PathFactory content</h2></div>
+      <div class="ds-modal-body">
+        <p class="app-modal-lead">Index the content assets of your PathFactory library as knowledge for this agent.</p>
+        <div class="app-conn" data-state="connected">
+          <span class="ds-initials ds-initials-md">PF</span>
+          <div class="app-conn-text">
+            <span class="app-conn-label">PathFactory</span>
+            <span class="app-conn-status"><span class="ds-table-status ds-table-status-green">Connected</span></span>
+            <span class="app-conn-detail" id="pf-source-found"></span>
+          </div>
+          <a class="ds-btn ds-btn-md ds-btn-secondary" href="index.html">Manage in Tools</a>
+        </div>
+        <div class="ds-composed-input">
+          <span class="ds-form-label" id="pf-cadence-label">Re-sync cadence</span>
+          <!-- Buttons are rendered from data.js by app.js -->
+          <div class="ds-segmented-container" role="radiogroup" aria-labelledby="pf-cadence-label" id="pf-cadence" data-options="cadence" data-value="daily"></div>
+        </div>
+        <div class="app-note">
+          <ds-icon name="info"></ds-icon>
+          <p class="app-note-text">Assets are indexed into your agent's knowledge, so answers do not wait on PathFactory. New and updated assets arrive with each sync.</p>
+        </div>
+      </div>
+      <div class="ds-modal-footer">
+        <button type="button" class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless" data-ds-close>Cancel</button>
+        <button type="button" class="ds-btn ds-btn-md ds-btn-primary" data-action="save-pf-source" id="pf-source-save">Add and sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared modals (PathFactory connection, Tavily settings, delete confirmation) are added by app.js -->
+
+  <script src="ds/ds-icons.js"></script>
+  <script src="ds/ds.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <!-- Reviewer comments (press C), saved to the shared Google Sheet. Set data-project to this prototype's repo name. -->
+  <script src="comments.js" data-project="Revenue-Agent-" data-endpoint="https://script.google.com/macros/s/AKfycbyXX35v4ge2cgagItt0W_ecKSt08J_DyTQ9qR_MZCkiCiLQSXnNM7LnQUSHapIM0LY/exec"></script>
+</body>
+</html>

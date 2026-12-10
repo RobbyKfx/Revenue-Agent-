@@ -1,124 +1,332 @@
-/* app.css - layout styles for the starter page.
+/* app.css - layout and prototype-only pieces for the Agent creator prototype.
    DS tokens only (var(--ds-*)); no raw colors, spacing or font sizes.
    Class names start with "app-" so they never collide with the DS ("ds-"). */
 
 :root {
-  /* 4 x 64px = 256px, built from a token so no raw value is needed */
-  --app-sidebar-width: calc(var(--ds-space-16) * 4);
-  --app-content-max-width: calc(var(--ds-space-16) * 12);
+  /* Sizes built from tokens so no raw value is needed */
+  --app-content-max-width: calc(var(--ds-space-16) * 15);   /* 960px */
+  --app-search-width: calc(var(--ds-space-16) * 3);         /* 192px */
+  --app-tile-size: calc(var(--ds-space-6) * 1.5);           /* 36px, same as ds-initials-md */
+  --app-meter-width: calc(var(--ds-space-16) * 1.25);       /* 80px */
+  /* Column widths (the DS adds 8px of cell padding on each side) */
+  --app-col-type: calc(var(--ds-space-16) * 1.5);           /* 96px */
+  --app-col-status: calc(var(--ds-space-16) * 2);           /* 128px */
+  --app-col-used: calc(var(--ds-space-16) * 3);             /* 192px */
+  --app-col-provider: calc(var(--ds-space-16) * 2);         /* 128px */
+  --app-col-sync: calc(var(--ds-space-16) * 2.25);          /* 144px */
+  --app-col-actions-2: calc(var(--ds-space-16) * 1.25);     /* 80px: two icon buttons */
+  --app-col-actions-3: calc(var(--ds-space-16) * 1.75);     /* 112px: three icon buttons */
 }
 
 body {
   margin: 0;
   background: var(--ds-background);
   color: var(--ds-tone-1);
+  font-family: var(--ds-font-family);
   font-size: var(--ds-font-size-4);
   line-height: var(--ds-line-height-20);
 }
 
-/* ===== Page layout: header on top, sidebar left, main right ===== */
+/* ===== Page layout: agent chrome on top, content below ===== */
 .app {
-  display: grid;
-  grid-template-columns: var(--app-sidebar-width) 1fr;
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "header header"
-    "sidebar main";
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
-.app-header {
-  grid-area: header;
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-4);
-  padding: var(--ds-space-3) var(--ds-space-6);
-  border-bottom: 1px solid var(--ds-tone-5);
-}
-
-.app-product {
-  font-size: var(--ds-font-size-6);
-  font-weight: var(--ds-font-weight-bold);
-  line-height: var(--ds-line-height-24);
-}
-
-.app-header-spacer {
-  flex: 1;
-}
-
-.app-sidebar {
-  grid-area: sidebar;
-  padding: var(--ds-space-4) var(--ds-space-3);
-  border-right: 1px solid var(--ds-tone-5);
-}
-
 .app-main {
-  grid-area: main;
-  padding: var(--ds-space-8);
+  flex: 1;
+  padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-10);
 }
 
 .app-content {
   max-width: var(--app-content-max-width);
+  margin: 0 auto;
 }
 
-/* ===== Sidebar navigation ===== */
-.app-nav {
+/* ===== Agent creator chrome: top bar + tabs (existing product frame) ===== */
+.app-topbar {
   display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-1);
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-space-6);
 }
 
-.app-nav-item {
+.app-topbar-spacer {
+  flex: 1;
+}
+
+.app-tabbar {
+  position: relative;
+}
+
+/* Inset the tabs so they line up with the top bar; the DS tab line still spans the page */
+.app-tabbar > .ds-tabs {
+  padding: 0 var(--ds-space-6);
+}
+
+.app-tabbar-actions {
+  position: absolute;
+  top: 0;
+  right: var(--ds-space-6);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+/* ===== Prototype-only: usage meter (DS candidate: progress bar) ===== */
+.app-meter {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-right: var(--ds-space-2);
+  color: var(--ds-tone-1);
+}
+
+.app-meter-track {
+  display: block;
+  width: var(--app-meter-width);
+  height: var(--ds-space-1);
+  border-radius: var(--ds-roundness-1);
+  background: var(--ds-tone-6);
+  overflow: hidden;
+}
+
+.app-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--ds-roundness-1);
+  background: var(--ds-primary);
+}
+
+/* ===== Page head: title, description, main action ===== */
+.app-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-6);
+  margin-bottom: var(--ds-space-6);
+}
+
+.app-page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.app-page-title {
+  margin: 0;
+  font-size: var(--ds-font-size-h3);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-h3);
+}
+
+.app-page-desc {
+  margin: var(--ds-space-1) 0 0;
+  color: var(--ds-tone-2);
+}
+
+.app-storage {
+  color: var(--ds-tone-2);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+/* ===== Tables: toolbar pieces, column widths, cell content ===== */
+.app-search {
+  width: var(--app-search-width);
+}
+
+.app-count {
+  margin-left: var(--ds-space-2);
+  color: var(--ds-tone-2);
+}
+
+.app-col-type { width: var(--app-col-type); }
+.app-col-status { width: var(--app-col-status); }
+.app-col-used { width: var(--app-col-used); }
+.app-col-provider { width: var(--app-col-provider); }
+.app-col-sync { width: var(--app-col-sync); }
+.app-col-actions-2 { width: var(--app-col-actions-2); }
+.app-col-actions-3 { width: var(--app-col-actions-3); }
+
+/* Actions cell: DS table cells clip their content and keep text on one line, which would
+   cut off the tooltip of a disabled row action. Let this one cell overflow and wrap. */
+.ds-table td.app-cell-actions {
+  overflow: visible;
+  white-space: normal;
+}
+
+/* DS tooltips show on hover only; also show them when the trigger has keyboard focus
+   (DS candidate: tooltip on focus). */
+.ds-tooltip-trigger:focus-within .ds-tooltip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Icon or initials + a title with an optional second line */
+.app-cell {
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
-  padding: var(--ds-space-2) var(--ds-space-3);
-  border-radius: var(--ds-roundness-1);
-  color: var(--ds-tone-2);
+  min-width: 0;
+}
+
+.app-cell-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-cell-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
   font-weight: var(--ds-font-weight-bold);
-  text-decoration: none;
-  transition: background var(--ds-duration-base);
 }
 
-.app-nav-item:hover {
+.app-cell-title > span:first-child,
+.app-cell-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-cell-sub {
+  color: var(--ds-tone-2);
+  font-size: var(--ds-font-size-3);
+  line-height: var(--ds-line-height-18);
+}
+
+.app-cell-muted {
+  color: var(--ds-tone-3);
+}
+
+.app-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-1);
+}
+
+.app-empty-text {
+  margin: 0 0 var(--ds-space-4);
+}
+
+/* ===== Prototype-only: icon tile (DS candidate: icon avatar) =====
+   Same box as ds-initials-md, holding a DS icon instead of initials.
+   Used in table rows and in option cards. */
+.app-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--app-tile-size);
+  height: var(--app-tile-size);
+  border-radius: var(--ds-roundness-1);
   background: var(--ds-tone-6);
+  color: var(--ds-tone-1);
 }
 
-.app-nav-item:focus-visible {
+/* ===== Prototype-only: option card (DS candidate: selectable card) =====
+   A card you pick: used as radio cards in modals and as the source-type tabs
+   on the Knowledge page. Selected = aria-checked / aria-selected "true". */
+.app-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+
+.app-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.app-options-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-6);
+}
+
+.app-option {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-tone-5);
+  border-radius: var(--ds-roundness-2);
+  background: none;
+  color: var(--ds-tone-1);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-4);
+  line-height: var(--ds-line-height-20);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ds-duration-base), background var(--ds-duration-base);
+}
+
+.app-option:hover {
+  border-color: var(--ds-tone-3);
+}
+
+.app-option:focus-visible {
   outline: var(--ds-space-0-5) solid var(--ds-primary);
   outline-offset: var(--ds-space-0-5);
 }
 
-.app-nav-item[aria-current="page"] {
-  background: var(--ds-primary-tint-10);
-  color: var(--ds-primary);
+.app-option[aria-checked="true"],
+.app-option[aria-selected="true"] {
+  border-color: var(--ds-primary);
+  background: var(--ds-primary-tint-6);
+  box-shadow: inset 0 0 0 1px var(--ds-primary);
 }
 
-/* ===== Main content ===== */
-.app-page-title {
-  margin: 0 0 var(--ds-space-6);
-  font-size: var(--ds-font-size-6);
+.app-option[aria-disabled="true"] {
+  opacity: var(--ds-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.app-option[aria-disabled="true"]:hover {
+  border-color: var(--ds-tone-5);
+}
+
+/* Lets the radio cards and a plain card (the "request" tile) share one grid */
+.app-contents {
+  display: contents;
+}
+
+.app-option-dashed {
+  border-style: dashed;
+  border-color: var(--ds-tone-4);
+}
+
+.app-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-option-title {
   font-weight: var(--ds-font-weight-bold);
-  line-height: var(--ds-line-height-24);
 }
 
-/* The DS has no card component, so this is prototype-only (DS candidate: Card). */
-.app-card {
-  padding: var(--ds-space-6);
-  background: var(--ds-paper);
-  border: 1px solid var(--ds-tone-5);
-  border-radius: var(--ds-roundness-2);
+.app-option-desc {
+  color: var(--ds-tone-2);
+  font-size: var(--ds-font-size-3);
+  line-height: var(--ds-line-height-18);
 }
 
-.app-card-title {
-  margin: 0 0 var(--ds-space-1);
-  font-size: var(--ds-font-size-5);
-  font-weight: var(--ds-font-weight-bold);
-  line-height: var(--ds-line-height-24);
+/* ===== Knowledge panels ===== */
+.app-panel > .ds-alert,
+.app-panel > .ds-breadcrumbs {
+  margin-bottom: var(--ds-space-4);
 }
 
-.app-card-text {
-  margin: 0 0 var(--ds-space-6);
+.app-panel-hint {
+  margin: 0 0 var(--ds-space-3);
   color: var(--ds-tone-2);
 }
 
@@ -127,8 +335,183 @@ body {
   gap: var(--ds-space-2);
 }
 
-/* Text inside the modal body */
+/* ===== Modal content ===== */
+.app-modal-lead {
+  margin: 0 0 var(--ds-space-4);
+  color: var(--ds-tone-2);
+}
+
 .app-modal-text {
   margin: 0;
   color: var(--ds-tone-2);
+}
+
+/* A DS select menu opens inside the scrolling modal body. This leaves room under the
+   last select so its menu shows in full without scrolling the modal. */
+.app-modal-body-roomy {
+  padding-bottom: var(--ds-space-10);
+}
+
+.app-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-4);
+}
+
+/* The DS error text is a <p>: drop the browser's bottom margin */
+.app-form-error {
+  margin-bottom: 0;
+}
+
+/* A DS select that fills its form column, like an input */
+.app-select-block {
+  display: block;
+}
+
+.app-select-block > .ds-select {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.app-select-block > .ds-select-menu {
+  min-width: 100%;
+}
+
+/* ===== Prototype-only: connection status row (DS candidate) =====
+   Label, DS status and a detail line, with a "Test connection" button on the right. */
+.app-conn {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-5);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-roundness-2);
+  background: var(--ds-tone-7);
+}
+
+.app-conn-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ds-space-3);
+  min-width: 0;
+}
+
+.app-conn-label {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.app-conn-detail {
+  flex-basis: 100%;
+  color: var(--ds-tone-2);
+  font-size: var(--ds-font-size-3);
+  line-height: var(--ds-line-height-18);
+}
+
+.app-conn-detail:empty {
+  display: none;
+}
+
+/* ===== Prototype-only: note (DS candidate: multi-line alert) =====
+   The DS alert keeps its text on one line; this one wraps. */
+.app-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3);
+  border-radius: var(--ds-roundness-1);
+  background: var(--ds-primary-tint-6);
+  color: var(--ds-primary);
+}
+
+.app-note-text {
+  margin: var(--ds-space-0-5) 0 0;
+  color: var(--ds-tone-1);
+}
+
+.app-note + .ds-composed-input,
+.app-note + .app-form-row {
+  margin-top: var(--ds-space-5);
+}
+
+/* ===== Tavily API key choice: DS radios with a description under each ===== */
+.app-radio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  margin: 0 0 var(--ds-space-5);
+  padding: 0;
+  border: none;
+}
+
+.app-radio-stack > legend {
+  margin-bottom: var(--ds-space-2);
+  padding: 0;
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.app-radio-desc {
+  margin: var(--ds-space-0-5) 0 0 var(--ds-space-6);
+  color: var(--ds-tone-2);
+  font-size: var(--ds-font-size-3);
+  line-height: var(--ds-line-height-18);
+}
+
+.app-radio-extra {
+  margin: var(--ds-space-3) 0 0 var(--ds-space-6);
+}
+
+.app-radio-extra > .ds-composed-input {
+  margin-bottom: 0;
+}
+
+/* ===== Prototype-only: text link (DS candidate: Link) ===== */
+.app-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ds-primary);
+  font: inherit;
+  font-weight: var(--ds-font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.app-link:hover {
+  color: var(--ds-primary-darker);
+  text-decoration: underline;
+}
+
+.app-link:focus-visible {
+  outline: var(--ds-space-0-5) solid var(--ds-primary);
+  outline-offset: var(--ds-space-0-5);
+  border-radius: var(--ds-roundness-tiny);
+}
+
+/* ===== Helpers ===== */
+
+/* The hidden attribute must win over DS display rules (e.g. ds-table-empty is display:flex) */
+[hidden] {
+  display: none !important;
+}
+
+.app-block {
+  display: block;
+}
+
+.app-proto-note {
+  margin: var(--ds-space-10) 0 0;
+  color: var(--ds-tone-3);
+  font-size: var(--ds-font-size-3);
+  text-align: center;
+}
+
+.app-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
